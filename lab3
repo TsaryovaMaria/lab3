@@ -1,0 +1,122 @@
+using System;
+using System.Text;
+
+Console.OutputEncoding = Encoding.UTF8;
+Console.InputEncoding = Encoding.UTF8;
+
+while (true)
+{
+    Console.WriteLine("1 — Перше просте число, більше за N");
+    Console.WriteLine("2 — Різниця між max і min у випадковому масиві");
+    Console.WriteLine("0 — Вихід");
+    Console.Write("Оберіть завдання: ");
+
+    string? choice = Console.ReadLine();
+    Console.WriteLine();
+
+    switch (choice)
+    {
+        case "1":
+            Task1_NextPrime();
+            break;
+        case "2":
+            Task2_RandomArrayDiff();
+            break;
+        case "0":
+            return;
+        default:
+            Console.WriteLine("Невірний вибір, спробуйте ще раз.");
+            break;
+    }
+
+    Console.WriteLine();
+}
+
+static void Task1_NextPrime()
+{
+    Console.Write("Введіть ціле число N: ");
+    if (!long.TryParse(Console.ReadLine(), out long n))
+    {
+        Console.WriteLine("Помилка: потрібно ввести ціле число.");
+        return;
+    }
+
+    long candidate = n + 1;
+    while (!IsPrime(candidate))
+    {
+        candidate++;
+    }
+
+    Console.WriteLine($"Перше просте число, більше за {n}: {candidate}");
+}
+
+static bool IsPrime(long number)
+{
+    if (number < 2)
+        return false;
+    if (number == 2)
+        return true;
+    if (number % 2 == 0)
+        return false;
+
+    long limit = (long)Math.Sqrt(number);
+    for (long i = 3; i <= limit; i += 2)
+    {
+        if (number % i == 0)
+            return false;
+    }
+
+    return true;
+}
+
+static void Task2_RandomArrayDiff()
+{
+    Console.Write("Введіть розмір масиву: ");
+    if (!int.TryParse(Console.ReadLine(), out int size) || size <= 0)
+    {
+        Console.WriteLine("Помилка: розмір масиву повинен бути більшим за 0.");
+        return;
+    }
+
+    Console.Write("Введіть нижню межу випадкових чисел: ");
+    if (!int.TryParse(Console.ReadLine(), out int minRange))
+    {
+        Console.WriteLine("Помилка: некоректне число.");
+        return;
+    }
+
+    Console.Write("Введіть верхню межу випадкових чисел: ");
+    if (!int.TryParse(Console.ReadLine(), out int maxRange))
+    {
+        Console.WriteLine("Помилка: некоректне число.");
+        return;
+    }
+
+    if (minRange > maxRange)
+    {
+        (minRange, maxRange) = (maxRange, minRange);
+    }
+
+    int[] array = new int[size];
+    for (int i = 0; i < array.Length; i++)
+    {
+        array[i] = Random.Shared.Next(minRange, maxRange + 1);
+    }
+
+    Console.WriteLine("Масив: " + string.Join(", ", array));
+
+    int min = array[0];
+    int max = array[0];
+
+    for (int i = 1; i < array.Length; i++)
+    {
+        if (array[i] < min)
+            min = array[i];
+        if (array[i] > max)
+            max = array[i];
+    }
+
+    int difference = max - min;
+    Console.WriteLine($"Мінімум: {min}, максимум: {max}");
+    Console.WriteLine($"Різниця (max - min): {difference}");
+}
